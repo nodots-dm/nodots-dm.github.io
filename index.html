@@ -16,8 +16,9 @@
 <script>
 (()=>{const ring=document.querySelector('.ring');let angle=0,velocity=0,lastY=null,lastT=0,lastInput=performance.now();const paint=()=>{ring.style.transform=`translate(-50%,-50%) rotate(${angle}deg)`};function addSpin(delta,dt){lastInput=performance.now();document.querySelector(".orbit").classList.add("away");const step=-delta*.75;angle+=step;velocity=step/Math.max(dt,8)*16.67;paint()}window.addEventListener('wheel',e=>{addSpin(e.deltaY,16)},{passive:true});window.addEventListener('touchstart',e=>{if(e.touches.length===1){lastY=e.touches[0].clientY;lastT=performance.now()}},{passive:true});window.addEventListener('touchmove',e=>{if(lastY===null||e.touches.length!==1)return;const now=performance.now(),y=e.touches[0].clientY;addSpin(y-lastY,now-lastT);lastY=y;lastT=now},{passive:true});window.addEventListener('touchend',()=>{lastY=null});function coast(){if(Math.abs(velocity)>.008){angle+=velocity;velocity*=.98;paint()}else if(performance.now()-lastInput>450){document.querySelector(".orbit").classList.remove("away");angle+=360/(84*60);paint()}requestAnimationFrame(coast)}requestAnimationFrame(coast)})();
 </script>
-</body>
+<script>const palettes=[["#f2f0ea","#111111"],["#111111","#f7f5ef"]];let paletteIndex=0;document.querySelector(".palette-button").addEventListener("click",()=>{paletteIndex=(paletteIndex+1)%palettes.length;const [bg,fg]=palettes[paletteIndex];document.body.style.setProperty("--bg",bg);document.body.style.setProperty("--fg",fg);document.body.style.backgroundColor=bg;document.body.style.color=fg});</script></body>
 </html>
+
 
 
 
